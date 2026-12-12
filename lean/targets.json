@@ -24,6 +24,30 @@
           "value": "确定删去一条边是否能使符号图与其底图的两个完整有序邻接谱之间的平方偏差增大。"
         }
       },
+      "review": {
+        "boundary_cases": "An edgeless graph has no eligible edge. Deletion can disconnect a graph and can leave isolated vertices in the same finite type. Equal deviations satisfy the weak inequality.",
+        "correspondence": {
+          "conclusion": "The proposition asserts that the deviation after removal of the chosen edge is at most the deviation of the original signed graph.",
+          "correspondence": "Every finite vertex set may be labeled by a finite index type. Every edge signing extends to its unordered pairs. The local adjacency, spectrum, deviation, and deletion definitions then express the original comparison.",
+          "definitions": "Real signed and ordinary adjacency matrices yield full ordered spectra with multiplicity. The deviation is the sum of squared pairwise differences at matching ranks.",
+          "hypotheses": "The graph is finite and simple, every edge has one of the two signs, and the chosen endpoints are adjacent. The surviving edges retain their signs.",
+          "reviewer": "site-review-G21tr5gtvuq2Iu-tVm8JLEwKdJ4WK_TV4JwYMF3AVaU",
+          "scope": "The post body contains a single weak inequality for the squared adjacency deviation. It treats both possible signs in that same edge quantifier. The journal abstract supplies the definition of the deviation.",
+          "source_statement": "The sole body paragraph of MathOverflow question 479815 revision two asks whether deletion of any edge of either sign can increase the squared deviation of the two ordered adjacency spectra."
+        },
+        "dependencies": "The target imports Mathlib and defines the two adjacency matrices, their Hermitian spectra, and the deviation locally. The separately pinned Trureturing declaration supplies the refutation.",
+        "domains": "The natural vertex count determines a finite vertex type and real square matrices. Graphs are simple and a Boolean value on unordered pairs represents each edge sign.",
+        "evidence": {
+          "audit_sha256": "393f5270dc9f36f2a8c69a27b4a4e75de1d83cb3166eec411abcf00ac05d55e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "192a05028767fab99a884db3524c20f0a17c30fe98e4b73736f5b8de28c35dcc"
+        },
+        "nonvacuity": "Actual deletions exist already on two vertices. The fixed refutation uses a four-vertex graph with a negative pendant edge and supplies a strict increase after removing it.",
+        "preparer": "site-publication-27831d98cbb9a3b27d15dd0282312215f980371b",
+        "reviewer": "site-review-G21tr5gtvuq2Iu-tVm8JLEwKdJ4WK_TV4JwYMF3AVaU",
+        "source_sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082",
+        "target_digest": "307666a50bce04580ed2b768ac87d5286a2196c295137678d940ec82f1e49631"
+      },
       "source": {
         "authors": [
           "shahulhameed"
@@ -34,7 +58,7 @@
         "revision": "27831d98cbb9a3b27d15dd0282312215f980371b",
         "sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "307666a50bce04580ed2b768ac87d5286a2196c295137678d940ec82f1e49631"
     }
   }
