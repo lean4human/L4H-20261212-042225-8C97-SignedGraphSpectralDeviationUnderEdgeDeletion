@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042225-8C97-SignedGraphSpectralDeviationUnderEdgeDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a signed graph $\\Sigma=(G,\\sigma)$, let $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ be the real eigenvalues of its signed adjacency matrix and $\\mu_1\\ge\\cdots\\ge\\mu_n$ those of the adjacency matrix of $G$, each listed in full with multiplicity. Set\n$$\n\\beta_A(\\Sigma)=\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2.\n$$\nThe value $\\beta_A(\\Sigma-e)$ uses the two adjacency spectra after deletion, ordered the same way and still including all $n$ eigenvalues with multiplicity. Prove or disprove that every such $\\Sigma$ and every edge $e$ satisfy\n$$\n\\beta_A(\\Sigma-e)\\le\\beta_A(\\Sigma).\n$$\n\nOriginal post body, quoted verbatim with formatting adjusted. [shahulhameed](https://mathoverflow.net/users/70679/shahulhameed), [MathOverflow question 479815, revision 2](https://mathoverflow.net/revisions/479815/2), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\n> Prove (or disprove) the following. Let $\\Sigma=(G,\\sigma)$ be a given signed graph. If $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge \\lambda_n$ and  $\\mu_1\\ge\\mu_2\\ge\\cdots \\ge \\mu_n$ are the eigenvalues of the adjacency matrices of $\\Sigma$ and $G$, respectively, and if $\\beta_A(\\Sigma) =\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2$, then $\\beta_A(\\Sigma-e)\\le \\beta_A(\\Sigma)$. Here $e$ may be either a positive edge or a negative edge. Note that the underlying graph of $\\Sigma-e$ is $G-e$ for which the corresponding adjacency eigenvalues may be taken as $\\lambda'_1\\ge\\lambda'_2\\ge\\cdots \\ge \\lambda'_{n}$ and  $\\mu'_1\\ge\\mu'_2\\ge\\cdots \\ge \\mu'_{n}$, respectively.",
+          "title": "Edge-deletion monotonicity of squared adjacency spectral deviation in signed graphs",
+          "value": "Determines whether deleting an edge can increase the squared distance between the full ordered adjacency spectra of a signed graph and its underlying graph."
+        },
+        "zh": {
+          "statement": "对符号图 $\\Sigma=(G,\\sigma)$，设 $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ 是其符号邻接矩阵的实特征值，$\\mu_1\\ge\\cdots\\ge\\mu_n$ 是底图 $G$ 的邻接矩阵的实特征值。两个谱均完整列出，计入重数。令\n$$\n\\beta_A(\\Sigma)=\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2.\n$$\n$\\beta_A(\\Sigma-e)$ 使用删边后的两个邻接谱。两谱仍按相同顺序各自列出全部 $n$ 个特征值，并计入重数。证明或否证下式对每个这样的 $\\Sigma$ 及其任意边 $e$ 都成立。\n$$\n\\beta_A(\\Sigma-e)\\le\\beta_A(\\Sigma).\n$$\n\n下引英文为原帖正文，仅调整排版。作者 [shahulhameed](https://mathoverflow.net/users/70679/shahulhameed)，出处为 [MathOverflow 第 479815 号问题第 2 版](https://mathoverflow.net/revisions/479815/2)，许可为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n\n> Prove (or disprove) the following. Let $\\Sigma=(G,\\sigma)$ be a given signed graph. If $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge \\lambda_n$ and  $\\mu_1\\ge\\mu_2\\ge\\cdots \\ge \\mu_n$ are the eigenvalues of the adjacency matrices of $\\Sigma$ and $G$, respectively, and if $\\beta_A(\\Sigma) =\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2$, then $\\beta_A(\\Sigma-e)\\le \\beta_A(\\Sigma)$. Here $e$ may be either a positive edge or a negative edge. Note that the underlying graph of $\\Sigma-e$ is $G-e$ for which the corresponding adjacency eigenvalues may be taken as $\\lambda'_1\\ge\\lambda'_2\\ge\\cdots \\ge \\lambda'_{n}$ and  $\\mu'_1\\ge\\mu'_2\\ge\\cdots \\ge \\mu'_{n}$, respectively.",
+          "title": "符号图邻接谱平方偏差的删边单调性",
+          "value": "确定删去一条边是否能使符号图与其底图的两个完整有序邻接谱之间的平方偏差增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "shahulhameed"
+        ],
+        "locator": "MathOverflow question 479815, revision two, the sole paragraph of the post body, beginning “Prove (or disprove) the following.”",
+        "path": "README.md",
+        "prior_credit": "shahulhameed posed the question on MathOverflow. The Trureturing contributors refuted the full universal claim with a negative pendant edge on the four-vertex paw graph. Shahul Hameed K, Biju K and Zoran Stanić give the spectral measure in the abstract of their 2025 paper.",
+        "revision": "27831d98cbb9a3b27d15dd0282312215f980371b",
+        "sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082"
+      },
+      "state": "preparing",
+      "target_digest": "307666a50bce04580ed2b768ac87d5286a2196c295137678d940ec82f1e49631"
+    }
+  }
 }
