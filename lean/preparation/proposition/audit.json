@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph and one-vertex graph belong to the domain. The actual-edge premise cannot hold on either carrier.",
+      "clause": "finite-signed-graph",
+      "conclusion": "The quantifiers encompass each finite simple signed graph in the source before the chosen edge and the spectral inequality are considered.",
+      "definitions": "The finite type with that vertex count represents every finite vertex set up to relabeling. Boolean values encode the two signs and only values on graph edges are read.",
+      "dependencies": "Mathlib supplies Fin, SimpleGraph, and Sym2. The local signed adjacency definition interprets Boolean values as real edge weights.",
+      "hypotheses": "SimpleGraph imposes symmetric adjacency and rules out loops. Signs on nonedges can be chosen freely when extending an edge signing to all unordered pairs.",
+      "nonvacuity": "A two-vertex graph with one edge has an actual deletion and admits each sign. Thus the signed graph domain has instances with a true edge premise.",
+      "quantifiers": "The target quantifies over every natural vertex count, every simple graph on that finite carrier, and every signing of unordered pairs.",
+      "scope_and_credit": "The sign domain and two eligible edge signs belong to the post by shahulhameed. The finite labeling is the formal representation of that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Looplessness forces a zero diagonal in both matrices. All entries incident to an isolated vertex are zero, including after deletion.",
+      "clause": "adjacency-matrices",
+      "conclusion": "The two matrix definitions supply the signed and underlying real Hermitian matrices whose spectra enter the deviation.",
+      "definitions": "The signed matrix uses one or minus one at an edge according to its unordered-pair sign and zero at a nonedge. Mathlib gives the usual real zero-one adjacency matrix.",
+      "dependencies": "The signed symmetry proof uses adjacency commutativity and invariance of the unordered pair under swapping. Mathlib supplies Hermitian symmetry of real graph adjacency.",
+      "hypotheses": "Graph adjacency is symmetric and the pair used for the sign is unordered. These properties justify symmetry of the signed entries, and the ordinary adjacency matrix is also symmetric.",
+      "nonvacuity": "A negatively signed edge gives a minus-one entry in the first matrix and a one entry in the second. Both entries are defined on the same pair.",
+      "quantifiers": "For every graph and signing, the two matrices are defined at every ordered pair of vertices of the same finite carrier.",
+      "scope_and_credit": "The original post compares two adjacency matrices. The journal abstract by Shahul Hameed K, Biju K and Zoran Stanić also defines the measure on those two matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues occupy separate indices. The zero-dimensional spectrum has no entries, and isolated vertices contribute zero eigenvalues.",
+      "clause": "ordered-full-spectra",
+      "conclusion": "The indexing pairs the first signed eigenvalue with the first underlying eigenvalue, and continues through the entire ordered lists.",
+      "definitions": "Mathlib eigenvalues indexed with a subscript zero give the nonincreasing Hermitian eigenvalue list with multiplicity. The cast only identifies equivalent index bounds.",
+      "dependencies": "The construction uses Mathlib Hermitian eigenvalues and the theorem identifying the cardinality of the finite index type with the given vertex count.",
+      "hypotheses": "Hermitian symmetry is supplied for each real matrix. Both lists are indexed by the same vertex count before and after deletion.",
+      "nonvacuity": "The ordinary adjacency matrix of one edge on two vertices has two real eigenvalues, while the two isolated vertices after deletion give two zero eigenvalues.",
+      "quantifiers": "The ordered spectrum has one entry for every index of the finite vertex count and is applied to each real Hermitian adjacency matrix.",
+      "scope_and_credit": "Shahulhameed gives ordered spectra for the original and deleted graphs in the same paragraph. The journal abstract also specifies nonincreasing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero, and whenever the two spectra coincide every term is zero. Each repeated eigenvalue still contributes at its indexed rank.",
+      "clause": "squared-deviation",
+      "conclusion": "The Lean definition equals the real squared Euclidean distance between the two ordered spectra specified by the source.",
+      "definitions": "Each summand is the square of the signed eigenvalue minus the underlying eigenvalue at the same rank. The result is a real number.",
+      "dependencies": "The local beta definition uses the two local adjacency and spectrum definitions, together with Mathlib finite summation and real arithmetic.",
+      "hypotheses": "The signed and underlying eigenvalues are both sorted in nonincreasing order with their multiplicities and share the same index domain.",
+      "nonvacuity": "The formula can take different values on the same vertex count. The fixed four-vertex witness supplies two different values before and after an actual edge deletion.",
+      "quantifiers": "The deviation sums over every index of the common finite spectrum for each graph and signing.",
+      "scope_and_credit": "The formula is the adjacency deviation in the MathOverflow post and the journal abstract. The question being reviewed is the deletion claim for this measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting a bridge or the only edge is allowed. A vertex left isolated remains a vertex and contributes to the full spectrum.",
+      "clause": "single-edge-deletion",
+      "conclusion": "The left-hand deviation is computed on the resulting signed graph and its underlying graph, both on the original vertex set.",
+      "definitions": "Deleting the singleton containing the unordered pair removes the selected edge and retains the vertex carrier. Reusing the sign function leaves all retained signs intact.",
+      "dependencies": "Mathlib SimpleGraph.deleteEdges acts on a set of unordered vertex pairs. The singleton here contains exactly the selected actual edge.",
+      "hypotheses": "The original pair must be adjacent. There is no condition on the sign, bridge status, or connectivity of the original or remaining graph.",
+      "nonvacuity": "The fixed witness deletes its negative pendant edge and keeps the isolated endpoint. The universal quantifier also admits positive edge deletions.",
+      "quantifiers": "The proposition considers every pair of vertices with adjacency, covering every edge regardless of its sign.",
+      "scope_and_credit": "The allowance for positive and negative edges and the unchanged spectrum lengths follow from the sole paragraph of the post by shahulhameed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is vacuous for graphs without edges. When an edge is present and the two deviations agree, equality satisfies the proposed inequality.",
+      "clause": "universal-nonincrease",
+      "conclusion": "The target places the post-deletion deviation on the left of a weak less-than-or-equal comparison and admits equality.",
+      "definitions": "Both sides are the same squared spectral deviation evaluated on the graph after deletion and on the original graph, respectively.",
+      "dependencies": "The proposition uses the local deviation together with Mathlib graph deletion and the real order. The proof reference is separate from the proposition.",
+      "hypotheses": "The actual-edge premise is the only premise on the endpoints. The graph and signing are arbitrary within the stated finite simple domain.",
+      "nonvacuity": "The Trureturing witness instantiates the actual-edge premise on four vertices and has a strictly larger deviation after deletion.",
+      "quantifiers": "For all finite simple graphs and all signings, the comparison applies to each actual edge. A single eligible strict increase refutes the universal proposition.",
+      "scope_and_credit": "Shahulhameed posed the claim in 2024. The fixed Trureturing result supplies a later refutation that covers the entire universal proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "192a05028767fab99a884db3524c20f0a17c30fe98e4b73736f5b8de28c35dcc",
+  "repository": "lean4human/L4H-20261212-042225-8C97-SignedGraphSpectralDeviationUnderEdgeDeletion",
+  "reviewer_operation": "site-review-G21tr5gtvuq2Iu-tVm8JLEwKdJ4WK_TV4JwYMF3AVaU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The only paragraph of MathOverflow question 479815 revision two specifies the signed and underlying adjacency matrices, orders both full spectra before and after deletion, defines their squared deviation, and asks whether deletion of an edge of either sign gives the stated weak inequality. The frozen manuscript quotes that paragraph and spells out its matrix and vertex-set conventions. The six clauses anchor the finite signed domain, both adjacency matrices, the full spectra, the deviation, the same-vertex deletion, and the universal direction in the frozen Lean target. The journal abstract gives the background definition and mentions other measures. The fixed post body contains one deletion inequality, and the fixed Trureturing result supplies its complete refutation.",
+  "source_digest": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082",
+  "target_id": "proposition"
+}

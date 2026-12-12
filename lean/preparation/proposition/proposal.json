@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite simple graph on $n$ vertices and assign each edge a sign $\\sigma(e)\\in\\{-1,1\\}$. Write $\\Sigma=(G,\\sigma)$.",
+      "id": "finite-signed-graph",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool)\n    (u v : Fin n), G.Adj u v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its signed adjacency matrix has entry $\\sigma(\\{u,v\\})$ on an edge $\\{u,v\\}$ and zero elsewhere. The adjacency matrix of $G$ has entry one on an edge and zero elsewhere.",
+      "id": "adjacency-matrices",
+      "lean_fragment": "noncomputable def mo479815SignedAdj {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact fun i j => if G.Adj i j then (if σ s(i,j) then 1 else -1) else 0\n\nprivate theorem mo479815SignedHermitian {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : (mo479815SignedAdj G σ).IsHermitian := by\n  classical\n  apply Matrix.isHermitian_iff_isSymm.mpr\n  ext i j\n  simp only [Matrix.transpose_apply, mo479815SignedAdj, G.adj_comm, Sym2.eq_swap]\n\nnoncomputable def mo479815UnderlyingAdj {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact G.adjMatrix ℝ\n\nprivate theorem mo479815UnderlyingHermitian {n : ℕ} (G : SimpleGraph (Fin n)) :\n    (mo479815UnderlyingAdj G).IsHermitian := by\n  classical\n  exact G.isHermitian_adjMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a signed graph $\\Sigma=(G,\\sigma)$, let $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ be the real eigenvalues of its signed adjacency matrix and $\\mu_1\\ge\\cdots\\ge\\mu_n$ those of the adjacency matrix of $G$, each listed in full with multiplicity.",
+      "id": "ordered-full-spectra",
+      "lean_fragment": "noncomputable def mo479815OrderedSpectrum {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)\n    (hM : M.IsHermitian) : Fin n → ℝ :=\n  fun i => hM.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\n\\beta_A(\\Sigma)=\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2.\n$$",
+      "id": "squared-deviation",
+      "lean_fragment": "noncomputable def mo479815Beta {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : ℝ :=\n  ∑ i : Fin n,\n    (mo479815OrderedSpectrum (mo479815SignedAdj G σ) (mo479815SignedHermitian G σ) i -\n      mo479815OrderedSpectrum (mo479815UnderlyingAdj G) (mo479815UnderlyingHermitian G) i) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge $e$ may have either sign. In $\\Sigma-e$, the underlying graph is $G-e$ on the same vertex set, with the signs inherited on all remaining edges.",
+      "id": "single-edge-deletion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool)\n    (u v : Fin n), G.Adj u v →\n      mo479815Beta (G.deleteEdges {s(u,v)}) σ ≤ mo479815Beta G σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every such $\\Sigma$ and every edge $e$ satisfy\n$$\n\\beta_A(\\Sigma-e)\\le\\beta_A(\\Sigma).\n$$",
+      "id": "universal-nonincrease",
+      "lean_fragment": "    (u v : Fin n), G.Adj u v →\n      mo479815Beta (G.deleteEdges {s(u,v)}) σ ≤ mo479815Beta G σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27831d98cbb9a3b27d15dd0282312215f980371b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses all finite simple signed graphs and every edge of either sign. It specifies full ordered spectra with multiplicity and keeps all vertices after deletion. The prior formal refutation covers the full claim.",
+      "credit": "Shahulhameed posed the deletion question on MathOverflow in 2024. Shahul Hameed K, Biju K and Zoran Stanić give the spectral measure in their journal abstract. Trureturing contributors formalized the negative pendant edge counterexample.",
+      "motivation": "Deleting one edge changes both the signed adjacency spectrum and the ordinary adjacency spectrum. The question asks whether the sum of squared differences between eigenvalues of matching ranks can increase under this operation.",
+      "statement": "For a signed graph $\\Sigma=(G,\\sigma)$, let $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ be the real eigenvalues of its signed adjacency matrix and $\\mu_1\\ge\\cdots\\ge\\mu_n$ those of the adjacency matrix of $G$, each listed in full with multiplicity. Set\n$$\n\\beta_A(\\Sigma)=\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2.\n$$\nThe value $\\beta_A(\\Sigma-e)$ uses the two adjacency spectra after deletion, ordered the same way and still including all $n$ eigenvalues with multiplicity. Prove or disprove that every such $\\Sigma$ and every edge $e$ satisfy\n$$\n\\beta_A(\\Sigma-e)\\le\\beta_A(\\Sigma).\n$$\n\nOriginal post body, quoted verbatim with formatting adjusted. [shahulhameed](https://mathoverflow.net/users/70679/shahulhameed), [MathOverflow question 479815, revision 2](https://mathoverflow.net/revisions/479815/2), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\n> Prove (or disprove) the following. Let $\\Sigma=(G,\\sigma)$ be a given signed graph. If $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge \\lambda_n$ and  $\\mu_1\\ge\\mu_2\\ge\\cdots \\ge \\mu_n$ are the eigenvalues of the adjacency matrices of $\\Sigma$ and $G$, respectively, and if $\\beta_A(\\Sigma) =\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2$, then $\\beta_A(\\Sigma-e)\\le \\beta_A(\\Sigma)$. Here $e$ may be either a positive edge or a negative edge. Note that the underlying graph of $\\Sigma-e$ is $G-e$ for which the corresponding adjacency eigenvalues may be taken as $\\lambda'_1\\ge\\lambda'_2\\ge\\cdots \\ge \\lambda'_{n}$ and  $\\mu'_1\\ge\\mu'_2\\ge\\cdots \\ge \\mu'_{n}$, respectively.",
+      "title": "Edge-deletion monotonicity of squared adjacency spectral deviation in signed graphs"
+    },
+    "zh": {
+      "contribution": "形式命题量化所有有限简单符号图及其任意正边或负边，删边后保留全部顶点，并对计入重数的完整有序谱逐项比较。已有形式化反例否证整个全称命题。",
+      "credit": "shahulhameed 于二〇二四年在 MathOverflow 提出删边问题。Shahul Hameed K、Biju K 和 Zoran Stanić 在期刊摘要中给出谱偏差定义。Trureturing 贡献者形式化了删除负悬挂边的反例。",
+      "motivation": "删去一条边会改变符号图和底图的邻接谱。原题询问按特征值大小逐项配对后，差的平方和是否会因删边而增大。",
+      "statement": "对符号图 $\\Sigma=(G,\\sigma)$，设 $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ 是其符号邻接矩阵的实特征值，$\\mu_1\\ge\\cdots\\ge\\mu_n$ 是底图 $G$ 的邻接矩阵的实特征值。两个谱均完整列出，计入重数。令\n$$\n\\beta_A(\\Sigma)=\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2.\n$$\n$\\beta_A(\\Sigma-e)$ 使用删边后的两个邻接谱。两谱仍按相同顺序各自列出全部 $n$ 个特征值，并计入重数。证明或否证下式对每个这样的 $\\Sigma$ 及其任意边 $e$ 都成立。\n$$\n\\beta_A(\\Sigma-e)\\le\\beta_A(\\Sigma).\n$$\n\n下引英文为原帖正文，仅调整排版。作者 [shahulhameed](https://mathoverflow.net/users/70679/shahulhameed)，出处为 [MathOverflow 第 479815 号问题第 2 版](https://mathoverflow.net/revisions/479815/2)，许可为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n\n> Prove (or disprove) the following. Let $\\Sigma=(G,\\sigma)$ be a given signed graph. If $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge \\lambda_n$ and  $\\mu_1\\ge\\mu_2\\ge\\cdots \\ge \\mu_n$ are the eigenvalues of the adjacency matrices of $\\Sigma$ and $G$, respectively, and if $\\beta_A(\\Sigma) =\\sum_{i=1}^{n}(\\lambda_i-\\mu_i)^2$, then $\\beta_A(\\Sigma-e)\\le \\beta_A(\\Sigma)$. Here $e$ may be either a positive edge or a negative edge. Note that the underlying graph of $\\Sigma-e$ is $G-e$ for which the corresponding adjacency eigenvalues may be taken as $\\lambda'_1\\ge\\lambda'_2\\ge\\cdots \\ge \\lambda'_{n}$ and  $\\mu'_1\\ge\\mu'_2\\ge\\cdots \\ge \\mu'_{n}$, respectively.",
+      "title": "符号图邻接谱平方偏差的删边单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042225-8C97-SignedGraphSpectralDeviationUnderEdgeDeletion",
+  "review_scope": {
+    "boundary_cases": "An edgeless graph has no eligible edge. Deletion can disconnect a graph and can leave isolated vertices in the same finite type. Equal deviations satisfy the weak inequality.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that the deviation after removal of the chosen edge is at most the deviation of the original signed graph.",
+      "correspondence": "Every finite vertex set may be labeled by a finite index type. Every edge signing extends to its unordered pairs. The local adjacency, spectrum, deviation, and deletion definitions then express the original comparison.",
+      "definitions": "Real signed and ordinary adjacency matrices yield full ordered spectra with multiplicity. The deviation is the sum of squared pairwise differences at matching ranks.",
+      "hypotheses": "The graph is finite and simple, every edge has one of the two signs, and the chosen endpoints are adjacent. The surviving edges retain their signs.",
+      "reviewer": "site-review-G21tr5gtvuq2Iu-tVm8JLEwKdJ4WK_TV4JwYMF3AVaU",
+      "scope": "The post body contains a single weak inequality for the squared adjacency deviation. It treats both possible signs in that same edge quantifier. The journal abstract supplies the definition of the deviation.",
+      "source_statement": "The sole body paragraph of MathOverflow question 479815 revision two asks whether deletion of any edge of either sign can increase the squared deviation of the two ordered adjacency spectra."
+    },
+    "dependencies": "The target imports Mathlib and defines the two adjacency matrices, their Hermitian spectra, and the deviation locally. The separately pinned Trureturing declaration supplies the refutation.",
+    "domains": "The natural vertex count determines a finite vertex type and real square matrices. Graphs are simple and a Boolean value on unordered pairs represents each edge sign.",
+    "nonvacuity": "Actual deletions exist already on two vertices. The fixed refutation uses a four-vertex graph with a negative pendant edge and supplies a strict increase after removing it.",
+    "preparer": "site-publication-27831d98cbb9a3b27d15dd0282312215f980371b",
+    "reviewer": "site-review-G21tr5gtvuq2Iu-tVm8JLEwKdJ4WK_TV4JwYMF3AVaU",
+    "source_sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082",
+    "target_digest": "307666a50bce04580ed2b768ac87d5286a2196c295137678d940ec82f1e49631"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "shahulhameed"
+    ],
+    "locator": "MathOverflow question 479815, revision two, the sole paragraph of the post body, beginning “Prove (or disprove) the following.”",
+    "path": "README.md",
+    "prior_credit": "shahulhameed posed the question on MathOverflow. The Trureturing contributors refuted the full universal claim with a negative pendant edge on the four-vertex paw graph. Shahul Hameed K, Biju K and Zoran Stanić give the spectral measure in the abstract of their 2025 paper.",
+    "revision": "27831d98cbb9a3b27d15dd0282312215f980371b",
+    "sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082"
+  },
+  "source_digest": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082",
+  "sources": {
+    "README.md": {
+      "sha256": "941d8985de514fc46efb608298bc08a555ec1eda94a5ba7e7a8920252fdda082"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix BigOperators\n\nnoncomputable def mo479815SignedAdj {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact fun i j => if G.Adj i j then (if σ s(i,j) then 1 else -1) else 0\n\nprivate theorem mo479815SignedHermitian {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : (mo479815SignedAdj G σ).IsHermitian := by\n  classical\n  apply Matrix.isHermitian_iff_isSymm.mpr\n  ext i j\n  simp only [Matrix.transpose_apply, mo479815SignedAdj, G.adj_comm, Sym2.eq_swap]\n\nnoncomputable def mo479815UnderlyingAdj {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact G.adjMatrix ℝ\n\nprivate theorem mo479815UnderlyingHermitian {n : ℕ} (G : SimpleGraph (Fin n)) :\n    (mo479815UnderlyingAdj G).IsHermitian := by\n  classical\n  exact G.isHermitian_adjMatrix ℝ\n\nnoncomputable def mo479815OrderedSpectrum {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)\n    (hM : M.IsHermitian) : Fin n → ℝ :=\n  fun i => hM.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)\n\nnoncomputable def mo479815Beta {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : ℝ :=\n  ∑ i : Fin n,\n    (mo479815OrderedSpectrum (mo479815SignedAdj G σ) (mo479815SignedHermitian G σ) i -\n      mo479815OrderedSpectrum (mo479815UnderlyingAdj G) (mo479815UnderlyingHermitian G) i) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool)\n    (u v : Fin n), G.Adj u v →\n      mo479815Beta (G.deleteEdges {s(u,v)}) σ ≤ mo479815Beta G σ\n",
+    "state": "preparing",
+    "target_digest": "307666a50bce04580ed2b768ac87d5286a2196c295137678d940ec82f1e49631"
+  },
+  "target_id": "proposition"
+}
